@@ -3,3 +3,5 @@ dist/
 manifest-firefox.json
 *.sh.bak
 node_modules/
+.env
+.env.local

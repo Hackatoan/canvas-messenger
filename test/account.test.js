@@ -52,6 +52,7 @@ function load({ apiKey = 'test-key', routes, webAuth }) {
     };
     let src = fs.readFileSync(path.join(__dirname, '..', 'background.js'), 'utf8');
     src = src.replace(/const FIREBASE_API_KEY = '[^']*';/, `const FIREBASE_API_KEY = '${apiKey}';`);
+    src = src.replace(/const GOOGLE_CLIENT_ID = '[^']*';/, `const GOOGLE_CLIENT_ID = '1008937995052-ai7553m8n34l3j5fkr4i3k3e22hbeaoc.apps.googleusercontent.com';`);
     // Inert timers: background.js arms reconnect/poll timers at load, which
     // would otherwise keep the test process alive forever.
     const inert = () => 0;

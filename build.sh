@@ -2,6 +2,17 @@
 set -e
 cd "$(dirname "$0")"
 
+# Load environment variables from .env.local or .env
+if [[ -f .env.local ]]; then
+    set -a
+    source .env.local
+    set +a
+elif [[ -f .env ]]; then
+    set -a
+    source .env
+    set +a
+fi
+
 SRC_FILES=(
     background.js
     content.js
@@ -26,7 +37,12 @@ build() {
     mkdir -p "$OUT/styles" "$OUT/popup" "$OUT/options"
 
     for f in "${SRC_FILES[@]}"; do
-        cp "$f" "$OUT/$f"
+        if [[ "$f" == "background.js" ]]; then
+            # Replace environment variable placeholders
+            sed "s|__FIREBASE_API_KEY__|${FIREBASE_API_KEY:-}|g; s|__GOOGLE_CLIENT_ID__|${GOOGLE_CLIENT_ID:-}|g" "$f" > "$OUT/$f"
+        else
+            cp "$f" "$OUT/$f"
+        fi
     done
 
     cp "$MANIFEST" "$OUT/manifest.json"

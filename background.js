@@ -884,7 +884,8 @@ async function ensureKeyEscrow() {
 // settings → General → Web API key). Not a secret — it ships in every web app
 // that uses Firebase; access is controlled by Auth + the relay, not this key.
 // Empty = accounts disabled in this build.
-const FIREBASE_API_KEY = 'AIzaSyDTVyAeIS0rgi9-QkbBPJaSVN5TGUObccU';
+// Injected at build time from environment variable FIREBASE_API_KEY.
+const FIREBASE_API_KEY = '__FIREBASE_API_KEY__';
 const FB_IDENTITY = 'https://identitytoolkit.googleapis.com/v1/accounts';
 const FB_SECURETOKEN = 'https://securetoken.googleapis.com/v1/token';
 
@@ -906,7 +907,8 @@ const FB_ERRORS = {
 // OAuth 2.0 *web* client that Firebase created for the Google provider (public
 // identifier). Its authorised redirect URIs must include this extension's
 // identity.getRedirectURL() for each browser — see the README.
-const GOOGLE_CLIENT_ID = '1008937995052-ai7553m8n34l3j5fkr4i3k3e22hbeaoc.apps.googleusercontent.com';
+// Injected at build time from environment variable GOOGLE_CLIENT_ID.
+const GOOGLE_CLIENT_ID = '__GOOGLE_CLIENT_ID__';
 
 let fbIdTokenCache = null; // { token, exp } — in-memory only, refetched after worker restarts
 
