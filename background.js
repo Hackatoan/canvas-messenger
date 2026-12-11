@@ -612,6 +612,7 @@ async function syncRelayMessages() {
         const threadIds = [...new Set(msgs.map(m => m.threadId))];
         const stores = await new Promise(r => chrome.storage.local.get(threadIds.map(id => `relayMsg_${id}`), r));
         const threadMap = new Map(threads.map(t => [t.id, t]));
+        const contactMap = new Map(contacts.map(c => [c.id, c]));
         const toWrite = {};
 
         for (const msg of msgs) {
@@ -620,7 +621,7 @@ async function syncRelayMessages() {
             if (stored.find(m => m.id === msg.id)) continue;
             const fromMe = msg.senderId === profile.id;
             const otherId = fromMe ? msg.recipientId : msg.senderId;
-            const contact = contacts.find(c => c.id === otherId);
+            const contact = contactMap.get(otherId);
             let body = '[Encrypted — add this contact to decrypt]';
             if (contact) {
                 try { body = await relayDecrypt(msg.encryptedBody, msg.iv, profile.privateKeyJwk, contact.publicKeyJwk); } catch {}
